@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luxury Creps</title>
+<meta name="description" content="">
+<meta name="author" content="">
+
+<!-- Favicons
+    ================================================== -->
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png" type="image/png">
+<link rel="apple-touch-icon" sizes="72x72" href="img/apple-touch-icon-72x72.png" type="image/png">
+<link rel="apple-touch-icon" sizes="114x114" href="img/apple-touch-icon-114x114.png" type="image/png">
+
+<!-- Bootstrap -->
+<link rel="stylesheet" type="text/css"  href="css/bootstrap.css">
+<link rel="stylesheet" type="text/css" href="fonts/font-awesome/css/font-awesome.css">
+
+<!-- Stylesheet
+    ================================================== -->
+<link rel="stylesheet" type="text/css"  href="css/style.css">
+<link href="https://fonts.googleapis.com/css?family=Raleway:300,400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Rochester&display=swap" rel="stylesheet">
+
+<style>
+  /* Remodelado general: fuentes, tamaños, posiciones y apariencia */
+  body {
+    transition: background-color 1s;
+    background-color: #f5f6fa;
+    font-family: 'Open Sans', Arial, sans-serif;
+    color: #333;
+  }
+
+  /* Header con imagen y texto más grande */
+  header#header {
+    padding: 90px 0;
+    background-image: url('img/lospposbnnos.jpeg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    color: #fff;
+    text-align: center;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f5f5; /* fallback suave */
+  }
+
+  /* QUITAR "MARCO" de la intro: fondo transparente y sin sombra */
+  .intro .overlay {
+    background: transparent !important;
+    backdrop-filter: none;
+    padding: 0;
+    border-radius: 0;
+    position: relative;
+    z-index: 2;
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+  }
+
+  /* Texto principal centrado, negro, elegante y legible */
+  .intro-text {
+    text-align: center;
+    padding: 16px 20px; /* espacio alrededor del texto */
+  }
+  .intro-text h1 {
+    font-family: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 56px;
+    letter-spacing: 1px;
+    margin: 0 0 8px;
+    font-weight: 800;
+    color: #111; /* negro elegante */
+    text-shadow: none;
+  }
+  .intro-text p {
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 18px;
+    margin: 0;
+    color: #222;
+    opacity: 0.95;
+  }
+
+  /* Navbar: letras más visibles y elegantes */
+  .navbar {
+    background: #ffffff;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    padding: 10px 0;
+  }
+  .navbar .navbar-collapse { text-align: center; }
+  .navbar-nav { display: inline-block; float: none; }
+  .navbar-nav > li > a {
+    font-size: 18px;
+    padding: 12px 18px;
+    color: #111 !important; /* más visible */
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .navbar-nav > li > a:hover {
+    color: #d35400 !important;
+    text-decoration: none;
+  }
+
+  /* Ajustes: barra superior más pequeña (marco gris reducido) */
+  nav#menu {
+    background: transparent; /* navbar transparente para que solo el "marco" interno destaque */
+  }
+  nav#menu .container { text-align: center; } /* centrar el contenido del navbar */
+  nav#menu .navbar-collapse {
+    display: inline-block;
+    background: rgba(255,255,255,0.96); /* pequeño marco blanco/gray */
+    padding: 6px 12px; /* marco más pequeño */
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  }
+  .navbar-nav > li > a {
+    font-size: 16px; /* texto más legible pero compacto */
+    padding: 8px 12px;
+    color: #111 !important;
+    font-weight: 700;
+  }
+
+  /* Centrar mejor el título principal dentro del header */
+  header#header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 420px;
+    padding: 60px 0; /* menos espacio arriba para que el título quede más centrado visualmente */
+  }
+  .intro-text {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* centrar horizontal */
+    justify-content: center; /* centrar vertical dentro del header */
+    padding: 8px 20px;
+  }
+  .intro-text h1 {
+    font-family: 'Raleway', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 64px; /* más grande y centrado */
+    line-height: 1;
+    margin: 0;
+    font-weight: 800;
+    color: #111; /* negro elegante */
+    text-shadow: none;
+  }
+  .intro-text p {
+    margin-top: 8px;
+    font-size: 18px;
+    color: #222;
+  }
+
+  /* Ajustes responsivos para móvil */
+  @media (max-width:767px){
+    .intro-text h1 { font-size: 36px; }
+    nav#menu .navbar-collapse { padding: 6px 8px; }
+    .navbar-nav > li > a { font-size: 15px; padding: 8px 8px; }
+    #features .features-item { min-height: auto; }
+    .gallery-item img { height: 140px; }
+    #restaurant-menu .menu-card { padding: 18px; }
+    #restaurant-menu .menu-item { flex-direction: column; }
+    #restaurant-menu .menu-item-right { align-self: flex-start; }
+    #restaurant-menu .menu-section-title { text-align: center; }
+  }
+
+  /* Restauran menu: tarjeta y precios estéticos */
+  #restaurant-menu {
+    padding: 60px 0;
+  }
+  #restaurant-menu .menu-card {
+    background: rgba(255,255,255,0.95);
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  #restaurant-menu .menu-section-title {
+    font-size: 28px;
+    margin-bottom: 18px;
+    font-weight: 800;
+    color: #2c3e50;
+    letter-spacing: 0.6px;
+  }
+
+  /* menu items: layout responsivo y limpio */
+  #restaurant-menu .menu-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid #f1f1f1;
+  }
+  #restaurant-menu .menu-item:last-child {
+    border-bottom: none;
+  }
+  #restaurant-menu .menu-item-left {
+    flex: 1 1 65%;
+    min-width: 200px;
+  }
+  #restaurant-menu .menu-item-right {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+  }
+  #restaurant-menu .menu-item-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 6px;
+  }
+  #restaurant-menu .menu-item-description {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+  }
+
+  /* estilo de precio: badge redondeado */
+  #restaurant-menu .menu-item-price {
+    background: linear-gradient(135deg,#d35400,#fb8c00);
+    color: #fff;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 22px;
+    min-width: 96px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    font-size: 15px;
+  }
+
+  /* pequeño ajuste móvil */
+  @media (max-width:767px){
+    .intro-text h1 { font-size: 36px; }
+    .navbar-nav > li > a { font-size:16px; }
+    #features .features-item { min-height: auto; }
+    .gallery-item img { height: 140px; }
+    #restaurant-menu .menu-card { padding: 18px; }
+    #restaurant-menu .menu-item { flex-direction: column; }
+    #restaurant-menu .menu-item-right { align-self: flex-start; }
+    #restaurant-menu .menu-section-title { text-align: center; }
+  }
+</style>
+</head>
+<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top">
+<!-- Navigation
+    ==========================================-->
+<nav id="menu" class="navbar navbar-default navbar-fixed-top">
+  <div class="container"> 
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar"></span> <span class="icon-bar"></span> <span class="icon-bar"></span> </button>
+    </div>
+    
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+        <li><a href="#features" class="page-scroll">Especialidades</a></li>
+        <li><a href="#about" class="page-scroll">Acerca de nosotros</a></li>
+        <li><a href="#restaurant-menu" class="page-scroll">Menú</a></li>
+        <li><a href="#contact" class="page-scroll">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Header -->
+<header id="header">
+  <div class="intro">
+    <div class="overlay">
+      <div class="container">
+        <div class="row">
+          <div class="intro-text">
+            <h1>Luxury Creps</h1>
+            <p>¡Calidad y sabor!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Features Section -->
+<div id="features" class="text-center">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nuestras especialidades</h2>
+    </div>
+    <div class="row">
+      <div class="col-xs-12 col-sm-4">
+        <div class="features-item">
+          <h3>Crep de banano y nutella</h3>
+          <img src="img/bnnocrep.png" class="img-responsive" alt="Crep banana">
+          <p>Un crep con base de Nutella, queso y rebanadas de banano. Sugerencia: añade topping oreo.</p>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-4">
+        <div class="features-item">
+          <h3>Crep de fresas y nutella</h3>
+          <img src="img/crep_de_fresa.jpg" class="img-responsive" alt="Crep fresa">
+          <p>Crep con Nutella, queso y trozos frescos de fresa — fresco y dulce.</p>
+        </div>
+      </div>
+      <div class="col-xs-12 col-sm-4">
+        <div class="features-item">
+          <h3>Crep mix de fresa y banano</h3>
+          <img src="img/crep_mixto.png" class="img-responsive" alt="Crep mixto">
+          <p>Combinación perfecta de fresa y banano con Nutella — recomendado para compartir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- About Section -->
+<div id="about">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-xs-12 col-md-6 about-img" style="background:url('img/115242.jpg') center center / contain no-repeat; min-height:360px; border-radius:8px; background-color:#f7f7f7;"> </div>
+      <div class="col-xs-12 col-md-3 col-md-offset-1">
+        <div class="about-text">
+          <div class="section-title">
+            <h2>Nuestra historia</h2>
+          </div>
+          <p>Somos Valery y Andrés. Todo empezó preparando creps para familia y amigos. Ahora compartimos nuestra pasión con ustedes: creps deliciosos, ingredientes frescos y servicio con cariño.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Restaurant Menu Section -->
+<div id="restaurant-menu">
+  <div class="container">
+    <div class="section-title text-center">
+      <h2>Menú</h2>
+    </div>
+    <div class="row justify-content-center text-center">
+      <div class="col-xs-12 col-sm-8 col-sm-offset-2">
+        <!-- envoltura nueva: tarjeta del menú -->
+        <div class="menu-card">
+          <div class="menu-section">
+            <h2 class="menu-section-title">Creps</h2>
+
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Banana crep</div>
+                <p class="menu-item-description">Crep con Nutella y rodajas de banano.</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price">$10.000</div>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Fresa crep</div>
+                <p class="menu-item-description">Crep con Nutella y trozos de fresa.</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price">$10.000</div>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Crep mixto</div>
+                <p class="menu-item-description">Mezcla de fresa y banano, con toque de queso.</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price">$12.000</div>
+              </div>
+            </div>
+
+            <div class="menu-item">
+              <div class="menu-item-left">
+                <div class="menu-item-name">Toppings</div>
+                <p class="menu-item-description">Oreo triturada, queso rallado, chocolate derretido.</p>
+              </div>
+              <div class="menu-item-right">
+                <div class="menu-item-price">$1.000 - $4.000</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- fin menu-card -->
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Contact Section -->
+<div id="contact" class="text-center">
+  <div class="container text-center">
+    <div class="col-md-4">
+      <h3>Reservaciones</h3>
+      <div class="contact-item">
+        <p>Llama aquí</p>
+        <p>(+57) 3204218733</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <h3>Dirección</h3>
+      <div class="contact-item">
+        <p>Kr 8 6-50</p>
+        <p>Beverly</p>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <h3>Horarios de apertura</h3>
+      <div class="contact-item">
+        <p>Lunes - Martes: 10:00 AM - 11:00 PM</p>
+        <p>Viernes - Sábado: 11:00 AM - 02:00 AM</p>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="section-title text-center">
+      <h3>Envíanos un mensaje</h3>
+    </div>
+    <div class="col-md-8 col-md-offset-2">
+      <form name="sentMessage" id="contactForm" novalidate>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <input type="text" id="name" class="form-control" placeholder="Nombre" required="required">
+              <p class="help-block text-danger"></p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="form-group">
+              <input type="email" id="email" class="form-control" placeholder="Correo" required="required">
+              <p class="help-block text-danger"></p>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea name="message" id="message" class="form-control" rows="4" placeholder="Mensaje" required></textarea>
+          <p class="help-block text-danger"></p>
+        </div>
+        <div id="success"></div>
+        <button type="submit" class="btn btn-custom btn-lg">Enviar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="footer">
+  <div class="container text-center">
+    <div class="col-md-6">
+      <p>&copy; 2025 Luxury Creps. Todos los derechos reservados. Diseño por <a href="https://www.instagram.com/andressacevedo.07/" rel="nofollow">AndresDvOp</a></p>
+    </div>
+    <div class="col-md-6">
+      <div class="social">
+        <ul style="list-style:none; margin:0; padding:0;">
+          <li style="display:inline-block; margin-left:8px;"><a href="#"><i class="fa fa-facebook"></i></a></li>
+          <li style="display:inline-block; margin-left:8px;"><a href="#"><i class="fa fa-twitter"></i></a></li>
+          <li style="display:inline-block; margin-left:8px;"><a href="#"><i class="fa fa-youtube"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript" src="js/jquery.1.11.1.js"></script> 
+<script type="text/javascript" src="js/bootstrap.js"></script> 
+<script type="text/javascript" src="js/SmoothScroll.js"></script> 
+<script type="text/javascript" src="js/jqBootstrapValidation.js"></script> 
+<script type="text/javascript" src="js/contact_me.js"></script> 
+<script type="text/javascript" src="js/main.js"></script>
+</body>
+</html>
